@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  adbi-builder:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: adbi-builder:latest
+    container_name: adbi-build
+    volumes:
+      - .:/adbi
+      - adbi-build-cache:/adbi/build
+    working_dir: /adbi
+    command: /bin/bash -c "make clean && make ARCH=arm64 && make ARCH=arm"
+    environment:
+      - ARCH=arm64
+
+volumes:
+  adbi-build-cache:
